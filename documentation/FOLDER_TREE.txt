@@ -1,0 +1,198 @@
+prismflow/
+├── backend/
+│   ├── src/
+│   │   ├── config/
+│   │   │   ├── constants.ts
+│   │   │   ├── db.ts
+│   │   │   └── env.ts
+│   │   ├── controllers/
+│   │   │   ├── adminController.ts
+│   │   │   ├── authController.ts
+│   │   │   └── ticketController.ts
+│   │   ├── middleware/
+│   │   │   ├── auth.ts
+│   │   │   ├── errorHandler.ts
+│   │   │   ├── rateLimit.ts
+│   │   │   └── validate.ts
+│   │   ├── models/
+│   │   │   ├── Assignment.ts
+│   │   │   ├── Attachment.ts
+│   │   │   ├── Comment.ts
+│   │   │   ├── Config.ts
+│   │   │   ├── Notification.ts
+│   │   │   ├── RefreshToken.ts
+│   │   │   ├── Role.ts
+│   │   │   ├── SecurityEvent.ts
+│   │   │   ├── StaffProfile.ts
+│   │   │   ├── Ticket.ts
+│   │   │   ├── TicketHistory.ts
+│   │   │   └── User.ts
+│   │   ├── routes/
+│   │   │   └── index.ts
+│   │   ├── scripts/
+│   │   │   ├── seed.ts
+│   │   │   └── seedData.ts
+│   │   ├── services/
+│   │   │   ├── access.ts
+│   │   │   ├── assignmentEngine.ts
+│   │   │   ├── attachmentService.ts
+│   │   │   ├── bootstrap.ts
+│   │   │   ├── communicationService.ts
+│   │   │   ├── dashboardService.ts
+│   │   │   ├── deadlineWatcher.ts
+│   │   │   ├── historyQueries.ts
+│   │   │   ├── historyService.ts
+│   │   │   ├── notificationService.ts
+│   │   │   ├── permissionService.ts
+│   │   │   ├── recommendationService.ts
+│   │   │   ├── reportService.ts
+│   │   │   ├── securityLog.ts
+│   │   │   ├── serializers.ts
+│   │   │   ├── slaService.ts
+│   │   │   ├── ticketService.ts
+│   │   │   ├── tokenService.ts
+│   │   │   └── workflow.ts
+│   │   ├── sockets/
+│   │   │   └── io.ts
+│   │   ├── tests/
+│   │   │   ├── api.test.ts
+│   │   │   ├── assignmentEngine.test.ts
+│   │   │   ├── helpers.ts
+│   │   │   ├── socket.test.ts
+│   │   │   ├── transactions.test.ts
+│   │   │   └── workflow.test.ts
+│   │   ├── types/
+│   │   │   └── express.d.ts
+│   │   ├── utils/
+│   │   │   ├── ApiError.ts
+│   │   │   ├── asyncHandler.ts
+│   │   │   ├── logger.ts
+│   │   │   └── response.ts
+│   │   ├── validators/
+│   │   │   └── schemas.ts
+│   │   ├── app.ts
+│   │   └── server.ts
+│   ├── uploads/
+│   │   ├── .gitkeep
+│   │   └── 90a9bf02-2d2c-47ff-81a4-468996d5977f.txt
+│   ├── .env.example
+│   ├── Dockerfile
+│   ├── package-lock.json
+│   ├── package.json
+│   ├── tsconfig.json
+│   └── vitest.config.mts
+├── documentation/
+│   ├── API.md
+│   └── ARCHITECTURE.md
+├── frontend/
+│   ├── public/
+│   │   ├── favicon.svg
+│   │   └── theme-init.js
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── layout/
+│   │   │   │   ├── Sidebar.tsx
+│   │   │   │   ├── Topbar.tsx
+│   │   │   │   └── nav.ts
+│   │   │   └── ui/
+│   │   │       ├── Badges.tsx
+│   │   │       ├── Feedback.tsx
+│   │   │       ├── Form.tsx
+│   │   │       ├── Misc.tsx
+│   │   │       └── Modal.tsx
+│   │   ├── context/
+│   │   │   ├── AuthContext.tsx
+│   │   │   ├── LiveContext.tsx
+│   │   │   ├── ThemeContext.tsx
+│   │   │   └── ToastContext.tsx
+│   │   ├── features/
+│   │   │   ├── assignment/
+│   │   │   │   ├── AssignModal.tsx
+│   │   │   │   └── RecommendationCard.tsx
+│   │   │   ├── discussion/
+│   │   │   │   ├── Discussion.tsx
+│   │   │   │   └── Files.tsx
+│   │   │   ├── history/
+│   │   │   │   ├── Timeline.tsx
+│   │   │   │   └── eventMeta.ts
+│   │   │   └── tickets/
+│   │   │       ├── ActionPanel.tsx
+│   │   │       ├── Dialogs.tsx
+│   │   │       ├── Filters.tsx
+│   │   │       ├── LifecycleRail.tsx
+│   │   │       ├── TicketList.tsx
+│   │   │       ├── TicketTable.tsx
+│   │   │       └── Workload.tsx
+│   │   ├── hooks/
+│   │   │   ├── useAsync.ts
+│   │   │   └── useClickOutside.ts
+│   │   ├── layouts/
+│   │   │   └── AppLayout.tsx
+│   │   ├── pages/
+│   │   │   ├── admin/
+│   │   │   │   ├── Audit.tsx
+│   │   │   │   ├── Dispatch.tsx
+│   │   │   │   ├── Reports.tsx
+│   │   │   │   ├── Settings.tsx
+│   │   │   │   └── Users.tsx
+│   │   │   ├── auth/
+│   │   │   │   ├── AuthShell.tsx
+│   │   │   │   ├── Login.tsx
+│   │   │   │   ├── Recovery.tsx
+│   │   │   │   ├── Register.tsx
+│   │   │   │   └── portals.ts
+│   │   │   ├── dashboards/
+│   │   │   │   ├── AdminDashboard.tsx
+│   │   │   │   ├── StaffDashboard.tsx
+│   │   │   │   ├── TesterDashboard.tsx
+│   │   │   │   └── UserDashboard.tsx
+│   │   │   ├── tickets/
+│   │   │   │   ├── NewTicket.tsx
+│   │   │   │   ├── TicketDetail.tsx
+│   │   │   │   └── TicketsPage.tsx
+│   │   │   ├── Account.tsx
+│   │   │   └── Notifications.tsx
+│   │   ├── routes/
+│   │   │   └── guards.tsx
+│   │   ├── services/
+│   │   │   ├── api.ts
+│   │   │   ├── endpoints.ts
+│   │   │   └── socket.ts
+│   │   ├── styles/
+│   │   │   └── index.css
+│   │   ├── tests/
+│   │   │   ├── assignModal.test.tsx
+│   │   │   ├── badges.test.tsx
+│   │   │   ├── contract.test.ts
+│   │   │   ├── dialogs.test.tsx
+│   │   │   ├── discussion.test.tsx
+│   │   │   ├── format.test.ts
+│   │   │   ├── guards.test.tsx
+│   │   │   ├── helpers.tsx
+│   │   │   ├── login.test.tsx
+│   │   │   ├── setup.ts
+│   │   │   ├── theme.test.tsx
+│   │   │   └── timeline.test.tsx
+│   │   ├── types/
+│   │   │   └── index.ts
+│   │   ├── utils/
+│   │   │   └── format.ts
+│   │   ├── App.tsx
+│   │   ├── main.tsx
+│   │   └── vite-env.d.ts
+│   ├── .env.example
+│   ├── Dockerfile
+│   ├── index.html
+│   ├── nginx.conf
+│   ├── package-lock.json
+│   ├── package.json
+│   ├── postcss.config.js
+│   ├── tailwind.config.js
+│   ├── tsconfig.json
+│   └── vite.config.ts
+├── scripts/
+│   └── verify-contract.sh
+├── .env.example
+├── .gitignore
+├── README.md
+└── docker-compose.yml

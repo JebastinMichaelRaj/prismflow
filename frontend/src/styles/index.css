@@ -1,0 +1,126 @@
+@import '@fontsource-variable/onest';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ design tokens
+   Light: white surfaces on a light grey canvas, indigo accent.
+   Dark : navy canvas, slate cards. Colours are space-separated RGB so Tailwind opacity works. */
+:root {
+  --c-bg: 243 245 250;
+  --c-surface: 255 255 255;
+  --c-surface-2: 247 248 252;
+  --c-line: 226 231 240;
+  --c-ink: 15 23 42;
+  --c-muted: 91 103 125;
+  --c-faint: 148 158 178;
+  --c-brand: 79 70 229;
+  --c-brand-soft: 238 240 255;
+  --c-brand-ink: 55 48 163;
+  --c-flow: 5 150 105;
+  --c-ok: 5 150 105;
+  --c-warn: 202 138 4;
+  --c-bad: 220 38 38;
+  --c-shadow: 15 23 42;
+  color-scheme: light;
+}
+.dark {
+  --c-bg: 9 14 28;
+  --c-surface: 17 26 46;
+  --c-surface-2: 22 33 57;
+  --c-line: 36 49 77;
+  --c-ink: 230 234 242;
+  --c-muted: 152 164 186;
+  --c-faint: 100 114 140;
+  --c-brand: 129 140 248;
+  --c-brand-soft: 30 36 82;
+  --c-brand-ink: 199 205 255;
+  --c-flow: 52 211 153;
+  --c-ok: 52 211 153;
+  --c-warn: 250 204 21;
+  --c-bad: 248 113 113;
+  --c-shadow: 0 0 0;
+  color-scheme: dark;
+}
+
+/* ------------------------------------------------------------------ lifecycle spectrum
+   Every status borrows a hue from a prism spectrum that advances along the lifecycle
+   (violet → indigo → blue → cyan → teal → green); exceptions use warm hues. */
+[data-st='NEW'] { --s: 139 92 246; }
+[data-st='OPEN'] { --s: 99 102 241; }
+[data-st='ASSIGNED'] { --s: 59 130 246; }
+[data-st='IN_PROGRESS'] { --s: 8 145 178; }
+[data-st='CODE_REVIEW'] { --s: 13 148 136; }
+[data-st='QA_PENDING'] { --s: 22 163 74; }
+[data-st='TESTING'] { --s: 101 163 13; }
+[data-st='RESOLVED'] { --s: 5 150 105; }
+[data-st='CLOSED'] { --s: 100 116 139; }
+[data-st='ON_HOLD'] { --s: 217 119 6; }
+[data-st='REJECTED'] { --s: 220 38 38; }
+[data-st='REOPENED'] { --s: 234 88 12; }
+[data-st='CANCELLED'] { --s: 120 113 108; }
+[data-pr='LOW'] { --s: 100 116 139; }
+[data-pr='MEDIUM'] { --s: 202 138 4; }
+[data-pr='HIGH'] { --s: 234 88 12; }
+[data-pr='CRITICAL'] { --s: 220 38 38; }
+[data-tone='ok'] { --s: 5 150 105; }
+[data-tone='warn'] { --s: 217 119 6; }
+[data-tone='bad'] { --s: 220 38 38; }
+[data-tone='info'] { --s: 79 70 229; }
+[data-tone='muted'] { --s: 100 116 139; }
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    font-feature-settings: 'tnum' 1, 'cv11' 1;
+    font-size: 14px;
+    line-height: 1.5;
+    transition: background-color .2s ease, color .2s ease;
+  }
+  h1, h2, h3, h4 { @apply tracking-tight font-semibold; }
+  ::selection { background: rgb(var(--c-brand) / .25); }
+  :focus-visible { outline: 2px solid rgb(var(--c-brand)); outline-offset: 2px; border-radius: 6px; }
+  * { scrollbar-width: thin; scrollbar-color: rgb(var(--c-line)) transparent; }
+}
+
+@layer components {
+  .card { @apply bg-surface border border-line rounded-xl2 shadow-card; }
+  .card-pad { @apply p-4 sm:p-5; }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 h-9 text-[13px] font-medium whitespace-nowrap
+           transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed select-none;
+  }
+  .btn-primary { @apply bg-brand text-white hover:brightness-110 active:brightness-95; }
+  .dark .btn-primary { @apply text-[#0a1020]; }
+  .btn-secondary { @apply bg-surface border border-line text-ink hover:bg-surface-2; }
+  .btn-ghost { @apply text-muted hover:bg-surface-2 hover:text-ink; }
+  .btn-danger { @apply bg-bad text-white hover:brightness-110; }
+  .dark .btn-danger { @apply text-[#0a1020]; }
+  .btn-sm { @apply h-8 px-2.5 text-xs; }
+  .btn-icon { @apply h-9 w-9 px-0; }
+  .input {
+    @apply w-full h-9 rounded-lg border border-line bg-surface px-3 text-[13px] text-ink placeholder:text-faint
+           transition-colors focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 disabled:opacity-60;
+  }
+  textarea.input { @apply h-auto py-2 leading-relaxed; }
+  select.input { @apply pr-8; }
+  .label { @apply block text-xs font-medium text-muted mb-1; }
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-semibold leading-5 whitespace-nowrap;
+    color: color-mix(in srgb, rgb(var(--s, 100 116 139)) 82%, black);
+    background: rgb(var(--s, 100 116 139) / 0.12);
+  }
+  .dark .badge { color: color-mix(in srgb, rgb(var(--s, 100 116 139)) 55%, white); background: rgb(var(--s, 100 116 139) / 0.18); }
+  .badge-dot { @apply h-1.5 w-1.5 rounded-full; background: rgb(var(--s, 100 116 139)); }
+  .th { @apply px-4 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wide text-muted bg-surface-2 whitespace-nowrap; }
+  .td { @apply px-4 py-3 align-middle; }
+  .kbd-focus:focus-visible { outline-offset: -2px; }
+  .skeleton { @apply animate-pulse rounded-md bg-line/70; }
+  .scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .prism-rule { height: 3px; border-radius: 3px; background: linear-gradient(90deg, #8b5cf6, #6366f1, #3b82f6, #06b6d4, #14b8a6, #10b981); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
